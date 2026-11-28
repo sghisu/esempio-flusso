@@ -39,8 +39,8 @@ A. Repo pubblico (`sghisu/esempio-flusso`). Nessun segreto; solo codice pubblica
 
 ## Stato
 
-- Fatte: struttura iniziale e gate (#0), `slugify` (#1, task semplice con DeepSeek), `.gitattributes` (#2, task minima).
-- In corso: rinomina in blocco (branch `task/rinomina-blocco`, Claude), in attesa di revisione e PR. Decisioni: nome nuovo = `slugify(stem)` + ultimo suffisso in minuscolo; collisioni (anche solo di maiuscole, con qualsiasi altra voce della cartella) abortiscono prima di rinominare; in caso di errore a metà nessun rollback.
+- Fatte: struttura iniziale e gate (#0), `slugify` (#1, task semplice con DeepSeek), `.gitattributes` (#2, task minima), `PROCESSO.md` e `CONTESTO.md` (#3), rinomina in blocco (#4, task complessa con Claude).
+- Decisioni sulla rinomina in blocco: nome nuovo = `slugify(stem)` + ultimo suffisso in minuscolo; collisioni (anche solo di maiuscole, con qualsiasi altra voce della cartella) abortiscono prima di rinominare; in caso di errore a metà nessun rollback.
 - Nota su `slugify`: lettere non scomponibili da Unicode (`ß`, `ø`, `ł`) e caratteri non latini diventano separatori (`"Straße"` dà `"stra-e"`); non era specificato nel brief e non è stato deciso un comportamento diverso.
 
 ## Prossima task prevista
