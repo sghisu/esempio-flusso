@@ -1,6 +1,6 @@
 # Brief: Rinomina in blocco dei file di una cartella
 2026-11-28 · Classe A · sghisu/esempio-flusso
-Branch di lavoro: task/rinomina-blocco · Stato: aperto
+Branch di lavoro: task/rinomina-blocco · Stato: concluso
 
 Task complessa (tocca il file system, più di tre file): la esegue Claude.
 
@@ -45,7 +45,15 @@ Verificati dall'operatore in locale:
 Confine sui percorsi di file, input non fidato (nomi di file e argomento cartella). Rischi: uscire dalla cartella (path traversal), sovrascrivere file esistenti (perdita dati), seguire link simbolici fuori dalla cartella. Mitigazioni: solo nomi di file letti dalla cartella, mai concatenare input non validato; nessuna sovrascrittura (le collisioni abortiscono prima); link simbolici ignorati. Nessun segreto, nessuna rete, nessuna esecuzione di comandi.
 
 ## Assunzioni (compilate dall'agente prima di scrivere codice)
-_Da compilare dallo sviluppatore dopo aver verificato il repo._
+Verificato nel repo: `cli.py` ha solo `--version` e `main` non restituisce nulla; `slug.py` espone `slugify` (idempotente, output `[a-z0-9-]`, nessun separatore); `test_smoke.py` chiama `main([])`; `bandit` non è installato in locale (Python 3.13).
+- "File esistente che resta com'è" = qualsiasi altra voce della cartella non rinominata (file invariati, saltati per slug vuoto, nascosti, sottocartelle, link simbolici): un nome nuovo uguale al nome di una di esse è collisione, così non si sovrascrive né si fallisce a metà.
+- Confronto dei nomi con `casefold()` in ogni caso, indipendentemente dal file system.
+- Il nome nuovo di un file non collide con il proprio nome vecchio (rinomina di sole maiuscole valida).
+- Riga di riepilogo: `Riepilogo: N rinominati, M invariati, K saltati` (formato non specificato dal brief). Con `--dry-run` le righe e il riepilogo sono identici.
+- In caso di errore durante la rinomina (uscita 3) si stampano solo le righe dei file già rinominati, senza riepilogo.
+- Le rinomine non dipendono dall'ordine: un nome nuovo è sempre un punto fisso di `slugify`, quindi non può coincidere con il vecchio nome di un altro file da rinominare.
+- Argomenti non validi (opzione sconosciuta) seguono argparse: `SystemExit(2)`.
+- Collisioni: stampa dei conflitti su stderr, uscita 1. Cartella non valida: messaggio su stderr, uscita 2.
 
 ## Fuori perimetro
 - Ricorsione nelle sottocartelle.
